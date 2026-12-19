@@ -121,7 +121,88 @@ Verified competitor pricing — **Khemify** (`https://www.khemify.com/`), Phnom 
 Bundles AI chat assistant on Telegram/Messenger, Khmer+English FAQs, lead follow-up, Google Sheets
 sync, KHQR.
 
-**The earlier $60 + $15/month recommendation is wrong and should be raised.** The visible market
-floor is $300 + $50/month. A ~5x-under-market price reads as a scam to a shop owner who has been
-burned before, and it leaves no room for the support the $15 was supposed to buy. Revised pricing
-pending the follow-up pair of subagents.
+## 4. KHQR verification — API is real, free, and quota-capped
+
+Verified: `POST https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5`, auth = `Authorization:
+Bearer <token>`. Token from `api-bakong.nbc.gov.kh/register` (Organization + Project + Email → email
+code → JWT, 90 days, renew by email). **No business licence, no merchant agreement, no bank
+contract required for the token.**
+
+Hard constraints (all verified on primary docs):
+
+| Constraint | Value | Source |
+|---|---|---|
+| Rate limit | **100 requests/day**, resets daily | `api-bakong.nbc.gov.kh/register` |
+| Webhook | **none exists** — polling only | full doc scan, zero hits |
+| QR type | **dynamic only**; static QR → `errorCode 2` | `QR+Payment+Integration.pdf` |
+| QR validity | ≤10 min, poll window "10s at most" | same PDF |
+| Observed settle | ~51.8s (`acknowledgedDateMs − createdDateMs`, sample) | API doc sample |
+
+100/day means one poll per 14.4 minutes sustained. That is the real design constraint, not latency.
+
+**Correct design — API and manual coexist, not either/or:**
+
+1. Per order, generate a **dynamic** KHQR with amount + bill number, keep the `md5`.
+2. Poll `check_transaction_by_md5` on a **budget**: max ~3 polls per order, 2–3 min apart.
+3. Validate **amount + currency + toAccountId** — not just `responseCode == 0`.
+4. Quota exhausted → **fall back to owner manual confirmation**. Not a failure state.
+
+Receiving money still needs a Bakong account at a participating bank. That is a bank-account
+question, not an API question — an individual can open one.
+
+Libraries: Python `bsthen/bakong-khqr` v0.7.0 (2026-11-08, `check_payment()` returns
+PAID/SCANNED/EXPIRED/UNPAID, self-labelled "Unofficial NBC"); PHP `fidele007/bakong-khqr-php` v1.2.0
+(2025-05-09, `checkTransactionByMD5`). Official Node `bakong-khqr` 1.0.20 and .NET
+`Kh.Gov.Nbc.BakongKHQR` 1.0.0.17 have source on a private `gitlab.nbc.gov.kh`.
+
+## 5. Pricing — the $60 + $15 recommendation was wrong
+
+Correction to my own earlier number. $300 is **not** the floor; it is Khemify's AI tier. Observed
+floor for a plain catalog/order bot in Cambodia is **$150**.
+
+| Source | Observed price |
+|---|---|
+| Tonle Code (Khmer24, PP) | broadcast/FAQ $30–100; **order bot $150–500**; mini app $500–2,000+ |
+| Modi (Khmer24, PP) | **$150** setup + **$15/mo hosting**, 50% deposit |
+| Khemify (PP) | $300 + $50/mo (AI) · $1,000 + $150/mo · $3,000 |
+| OpenClaw Phnom Penh | $299 one-time + $29/mo · $18/hr |
+| Telezoid (offshore, targeting KH) | $400 simple bot |
+| Hengheng (PP SaaS) | $4.99 – $19.99/mo self-serve |
+| TechFlow (PP) | running cost alone **$40–90/mo**; custom build $2,000–20,000 |
+| Upwork Khmer Telegram dev | **$6/hr** |
+| **allnet.vn (Vietnam)** | **1,490,000đ + 390,000đ/mo = $57 + $15** |
+
+That last row is the whole finding: **$60/$15 is not a novel wedge — it is a Vietnamese domestic
+price.** At Khmer rates $60 buys ten hours; a KHQR + catalog + training build is 15–30 hours. $15/mo
+is below TechFlow's published running cost. You would be paying customers to be your customers.
+
+And in a market where Cambodians lost **$45M to domestic online scams in 2025** (Interior Ministry),
+with the documented pattern being *a stranger on Telegram impersonating a business to extract upfront
+money from small online sellers*, and Khmer24 printing "do not send money before receiving the goods"
+on every listing — a $60 upfront ask from an unknown Telegram account is a **structural match** for
+that pattern.
+
+### Recommended pricing
+
+| | **Shop Bot** | **Shop Bot + Payments** |
+|---|---|---|
+| Setup | **$249** | **$449** |
+| Monthly | **$39** | **$69** |
+| Catalog | 30 products / 3 categories | 100 products |
+| Orders | → owner Telegram group, `/orders`, `/today` | + KHQR/ABA, monthly sales sheet |
+| Support | next business day | 4h during trading hours |
+| Delivery | 5 working days | 10 working days |
+| Excludes | mini app, CRM, AI, multi-branch | same |
+
+$249 sits just under Khemify's $300 while being a different product (no AI). $39 sits above
+Hengheng's $19.99 self-serve ceiling (so it reads as a service) and below TechFlow's $40–90 running
+cost (so it reads as cheap for a managed thing). $199 is the trap — that is Tonle Code's *top* for a
+broadcast bot, i.e. the hobbyist band.
+
+Sizing at $39/mo: **26 clients** for $1,000/mo recurring (vs 67 at $15), 4 setups/mo for $1,000
+one-off, ~1.3 clients/mo needed to absorb 5% churn.
+
+**The trust device is not the price — it is shipping before payment.** Build the bot in the client's
+own Telegram with their own products, then take setup + first month at handover. No deposit. That
+defeats the scam fear (nothing paid before goods, exactly as Khmer24 instructs) and justifies the
+higher number (it is proof, so it cannot be a fake).
