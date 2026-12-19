@@ -376,7 +376,78 @@ flowchart LR
 - Bot commands and group behavior.
 - Server-side APIs, database schema, order state machine, and security controls.
 
-## 14. Verification notes
+## 14. Live bot workflow update — 2026-12-19
+
+Read-only interaction exposed more bot states. No funding, checkout confirmation, purchase, or credential delivery occurred.
+
+### Entry and home
+
+1. User sends `/start`.
+2. Bot returns welcome card with Telegram account ID, username, store balance, and feature list.
+3. Persistent keyboard exposes `Accounts`, `Products`, `Support`, `Add funds`, `Referrals`, and `CLAUDE API`.
+
+### Catalog
+
+1. User selects `Products`.
+2. Bot returns paginated category keyboard. Visible categories included `PACKAGES`, `ADSPOWER`, `BROWSER AUTOMATION`, `MICROSOFT`, `CLAUDE API`, `CHATGPT PLUS`, `CANVA`, `EMAIL`, `COURSES`, `VPN`, `DESIGN SOFTWARE`, `SEO TOOLS`, `TEST API`, `ANTIDETECT BROWSER`, `SOCIAL MEDIA`, and `Adobe Full`; controls include `Next` and `Refresh Products`.
+3. User selects `CHATGPT PLUS`.
+4. Bot edits/replaces catalog card with:
+   - `CHATGPT PLUS`
+   - `Sold: 709 • Available: 53`
+   - package buttons
+   - `Back to Categories`
+   - `Refresh Products`
+5. Package labels visible in Telegram were truncated. Hidden product IDs, complete names/prices, and callback payloads were not exposed by UI.
+6. Package selection was stopped before confirmation because further steps may create or reserve an order.
+
+### Support
+
+1. User selects `Support`.
+2. Bot returns quick-support card containing `@anajakstoresupport` and a `SEND MESSAGE` action.
+3. Telegram opens separate `AnaJak Store Support` chat when action is selected.
+
+### Accounts
+
+1. User selects `Accounts`.
+2. Command was sent, but response was not observed before capture ended.
+
+### Observed ChatGPT data
+
+Machine-readable output: `chatgpt-product-scrape.json`.
+
+- 14 ChatGPT-related message/catalog records extracted from visible Telegram history.
+- 18 ChatGPT order rows parsed from public masked order notifications.
+- Observed product names include `CHATGPT PLUS`, `ChatGPT Plus 1month W1D`, and `ChatGPT Codex API`.
+- Observed prices include `$0.90`, `$3.95`, `$8.50`, and `$12.50`; these may represent different products/variants or changing prices.
+- Bot catalog currently displayed `Sold: 709 • Available: 53` for `CHATGPT PLUS`.
+
+### Build-similar reference architecture
+
+```mermaid
+flowchart LR
+  U[Telegram user] --> B[Your bot]
+  B --> CAT[Your authorized catalog]
+  CAT --> DB[(Products / stock / orders)]
+  B --> PAY[Your payment provider]
+  PAY --> WH[Verified payment webhook]
+  WH --> ORD[Order state machine]
+  ORD --> FUL[Authorized fulfillment]
+  FUL --> RCPT[Receipt / delivery]
+  ORD --> NOTIFY[Stock and masked order posts]
+  B --> SUP[Support]
+```
+
+Required lifecycle:
+
+`created → price_checked → payment_pending → paid → fulfillment_pending → delivered`
+
+Failure exits:
+
+`expired | payment_failed | sold_out | fulfillment_failed | refunded | disputed`
+
+Do not clone Anajak branding, copy its catalog, depend on UI scraping for live stock, or resell its products without written authorization. Build with your own or supplier-approved catalog/feed. Verify KHQR through bank/payment-provider confirmation, never screenshots alone.
+
+## 15. Verification notes
 
 - REA report: `C:\Users\vitou\AppData\Local\hermes\cache\scratch\telegram-rea-evidence.json`.
 - REA parent evidence: `ev_da87c890f716be68dcdf9c116ade56aaebc0e5eee3966362deb3f83038c52389`.

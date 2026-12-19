@@ -1,0 +1,243 @@
+{
+  "scope": "Visible Anajak Store Telegram history and read-only bot catalog interaction",
+  "captured_at_local": "2026-12-19",
+  "records": [
+    {
+      "event": "orders",
+      "observed_time": "12:04 PM",
+      "products": [
+        {
+          "buyer_mask": "Ch****",
+          "quantity": 1,
+          "product": "ChatGPT Codex API",
+          "unit_price_usd": 0.9
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "12:49 PM",
+      "products": [
+        {
+          "buyer_mask": "Bu****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "Ha****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "HA****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "new_stock",
+      "observed_time": "1:04 PM",
+      "products": [
+        {
+          "product": "ChatGPT Plus 1month W1D",
+          "added": 2,
+          "stock": 2,
+          "price_usd": 8.5
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "low_stock",
+      "observed_time": "1:28 PM",
+      "products": [
+        {
+          "product": "CHATGPT PLUS",
+          "stock": 1,
+          "price_usd": 8.5
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "1:34 PM",
+      "products": [
+        {
+          "buyer_mask": "La****",
+          "quantity": 2,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "Vo****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "Ng****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "Ch****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "TO****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 8.5
+        },
+        {
+          "buyer_mask": "Pa****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "2:22 PM",
+      "products": [
+        {
+          "buyer_mask": "Ri****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "4:07 PM",
+      "products": [
+        {
+          "buyer_mask": "Ra****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "7:22 PM",
+      "products": [
+        {
+          "buyer_mask": "Ro****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "new_stock",
+      "observed_time": "10:39 PM",
+      "products": [
+        {
+          "product": "CHATGPT PLUS",
+          "added": 9,
+          "stock": 9,
+          "price_usd": 0.0
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "10:55 PM",
+      "products": [
+        {
+          "buyer_mask": "S.****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "Lo****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "low_stock",
+      "observed_time": "11:18 PM",
+      "products": [
+        {
+          "product": "CHATGPT PLUS",
+          "stock": 5,
+          "price_usd": 12.5
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "10:27 AM",
+      "products": [
+        {
+          "buyer_mask": "Pa****",
+          "quantity": 1,
+          "product": "ChatGPT Codex API",
+          "unit_price_usd": 0.9
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "orders",
+      "observed_time": "12:11 PM",
+      "products": [
+        {
+          "buyer_mask": "សា****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        },
+        {
+          "buyer_mask": "LI****",
+          "quantity": 1,
+          "product": "CHATGPT PLUS",
+          "unit_price_usd": 3.95
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    },
+    {
+      "event": "catalog",
+      "observed_time": "12:44 PM",
+      "products": [
+        {
+          "raw": "Anajak Store\n📦 CHATGPT PLUS\n━━━━━━━━━━━━━━━━━━\nSold: 709 • Available: 53\n\nChoose a package:\nReceived edited at 12:44 PM"
+        }
+      ],
+      "source": "Telegram accessibility tree"
+    }
+  ],
+  "limitations": [
+    "Not an official API feed.",
+    "Catalog callback payloads and hidden product IDs were not exposed by Telegram UI.",
+    "No balance funding, checkout confirmation, payment, purchase, or credential delivery was performed.",
+    "Prices and stock are observations and may change."
+  ]
+}
